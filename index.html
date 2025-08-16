@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow - Productivity Timer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header Stats -->
+        <header class="stats-header">
+            <div class="container">
+                <h1 class="app-title">
+                    <i class="fas fa-clock"></i>
+                    FocusFlow
+                </h1>
+                <div class="total-stats">
+                    <div class="stat-item">
+                        <label>Total Worked</label>
+                        <span id="totalWorked">0h 0m</span>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-section work-section">
+                            <div class="progress-fill work-fill" id="workFill"></div>
+                            <label>Work</label>
+                        </div>
+                        <div class="progress-section rest-section">
+                            <div class="progress-fill rest-fill" id="restFill"></div>
+                            <label>Rest</label>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <label>Rest Earned</label>
+                        <span id="restEarned">0h 0m</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- Timer Display -->
+            <div class="timer-section">
+                <div class="timer-container" id="timerContainer">
+                    <!-- Circular Timer (Initial State) -->
+                    <div class="timer-circle" id="timerCircle">
+                        <div class="circle-progress">
+                            <svg class="progress-ring" width="200" height="200">
+                                <circle cx="100" cy="100" r="90" 
+                                        stroke-width="8" 
+                                        stroke="var(--color-border)" 
+                                        fill="transparent"/>
+                                <circle cx="100" cy="100" r="90" 
+                                        stroke-width="8" 
+                                        stroke="var(--current-primary)" 
+                                        fill="transparent"
+                                        id="progressCircle"
+                                        stroke-linecap="round"
+                                        stroke-dasharray="565.48"
+                                        stroke-dashoffset="565.48"/>
+                            </svg>
+                            <div class="timer-display">
+                                <span id="timeDisplay">50:00</span>
+                                <div class="timer-label" id="timerLabel">Ready to Focus</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rectangular Timer (Active State) -->
+                    <div class="timer-rectangle hidden" id="timerRectangle">
+                        <div class="rectangle-container">
+                            <div class="rectangle-progress" id="rectangleProgress"></div>
+                            <div class="rectangle-content">
+                                <div class="time-display-large" id="rectangleTimeDisplay">50:00</div>
+                                <div class="timer-mode" id="rectangleMode">Focus Mode</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-section">
+                <div class="duration-selector">
+                    <label>Duration</label>
+                    <div class="duration-buttons">
+                        <button class="btn btn--outline duration-btn" data-duration="25">25min</button>
+                        <button class="btn btn--outline duration-btn active" data-duration="50">50min</button>
+                        <button class="btn btn--outline duration-btn" data-duration="40">40min</button>
+                        <input type="number" id="customDuration" placeholder="Custom" min="1" max="120" class="form-control custom-input">
+                    </div>
+                </div>
+
+                <div class="mode-selector">
+                    <label>Mode</label>
+                    <div class="mode-buttons">
+                        <button class="btn btn--outline mode-btn active" data-mode="timer">
+                            <i class="fas fa-hourglass-half"></i> Timer
+                        </button>
+                        <button class="btn btn--outline mode-btn" data-mode="stopwatch">
+                            <i class="fas fa-stopwatch"></i> Stopwatch
+                        </button>
+                    </div>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="btn btn--primary" id="startBtn">
+                        <i class="fas fa-play"></i> Start Focus
+                    </button>
+                    <button class="btn btn--outline hidden" id="pauseBtn">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="btn btn--outline hidden" id="resetBtn">
+                        <i class="fas fa-stop"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Settings Panel -->
+            <div class="settings-panel">
+                <button class="btn btn--outline settings-toggle" id="settingsToggle">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+                
+                <div class="settings-content hidden" id="settingsContent">
+                    <div class="settings-grid">
+                        <div class="setting-group">
+                            <label>Theme Color</label>
+                            <div class="theme-selector">
+                                <button class="theme-btn active" data-theme="ocean" style="background: #2196F3;"></button>
+                                <button class="theme-btn" data-theme="forest" style="background: #4CAF50;"></button>
+                                <button class="theme-btn" data-theme="royal" style="background: #9C27B0;"></button>
+                                <button class="theme-btn" data-theme="sunset" style="background: #FF9800;"></button>
+                                <button class="theme-btn" data-theme="cherry" style="background: #F44336;"></button>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label for="restMinutes">Rest minutes per 50min work</label>
+                            <input type="number" id="restMinutes" class="form-control" value="20" min="5" max="30">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
